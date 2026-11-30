@@ -1,0 +1,27 @@
+# Middle-earth Legendarium (arda.ozan.ing)
+
+> Interactive 6-language J.R.R. Tolkien Middle-earth & Arda Legendarium: 52-character genealogy tree, 60-milestone historical atlas across four ages, 149 depictions, Rings of Power compendium, and 32 orchestral OST themes.
+
+- **Live Atlas (Default EN):** https://arda.ozan.ing/
+- **Turkish:** https://arda.ozan.ing/?lang=tr
+- **Parent Hub:** https://ozan.ing
+- **Source Code:** https://github.com/afsharid/arda-legendarium (MIT License)
+
+## Language Query Parameters
+
+- English (1st / Default): `https://arda.ozan.ing/?lang=en`
+- Turkish (2nd): `https://arda.ozan.ing/?lang=tr`
+- Simplified Chinese: `https://arda.ozan.ing/?lang=zh`
+- Spanish: `https://arda.ozan.ing/?lang=es`
+- German: `https://arda.ozan.ing/?lang=de`
+- French: `https://arda.ozan.ing/?lang=fr`
+
+## Static Machine Endpoints (GET)
+
+- Markdown Summary: https://arda.ozan.ing/index.md
+- Full Context: https://arda.ozan.ing/llms-full.txt
+- ARD AI Catalog (v1.0): https://arda.ozan.ing/.well-known/ai-catalog.json
+- Agent Skills (v0.2.0): https://arda.ozan.ing/.well-known/agent-skills/index.json
+- API Catalog (RFC 9727): https://arda.ozan.ing/.well-known/api-catalog
+- OpenAPI 3.1 Spec: https://arda.ozan.ing/openapi.json
+- RSL 1.0 License: https://arda.ozan.ing/license.xml

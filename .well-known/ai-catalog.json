@@ -1,0 +1,33 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Middle-earth Legendarium (arda.ozan.ing)",
+    "identifier": "arda.ozan.ing",
+    "documentationUrl": "https://arda.ozan.ing/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:arda.ozan.ing:api:static-catalog",
+      "displayName": "arda.ozan.ing Static Documentation & OpenAPI",
+      "type": "rest-api",
+      "url": "https://arda.ozan.ing/openapi.json",
+      "documentationUrl": "https://arda.ozan.ing/llms-full.txt",
+      "description": "Static HTTP GET documentation, Markdown overview, RFC 9727 api-catalog, and OpenAPI 3.1 metadata for the Middle-earth Legendarium.",
+      "representativeQueries": [
+        "Middle-earth Legendarium languages and features",
+        "Arda interactive family tree and timeline"
+      ]
+    },
+    {
+      "identifier": "urn:air:arda.ozan.ing:skill:explore-arda",
+      "displayName": "Explore arda.ozan.ing Skill",
+      "type": "agent-skill",
+      "url": "https://arda.ozan.ing/.well-known/agent-skills/explore-arda/SKILL.md",
+      "documentationUrl": "https://arda.ozan.ing/.well-known/agent-skills/index.json",
+      "description": "Static SKILL.md with verified SHA-256 digest describing arda.ozan.ing deep links and capabilities.",
+      "representativeQueries": [
+        "Open Turkish or English view of Middle-earth Legendarium"
+      ]
+    }
+  ]
+}

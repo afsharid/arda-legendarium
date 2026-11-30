@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "explore-arda",
+      "type": "skill-md",
+      "description": "Navigate the interactive 6-language Middle-earth Legendarium (52 characters, 60 milestones, 149 depictions, Rings of Power, orchestral OST) at arda.ozan.ing.",
+      "url": "https://arda.ozan.ing/.well-known/agent-skills/explore-arda/SKILL.md",
+      "digest": "sha256:344970b2f41dc7c9c3ead8e69ae5758fa2909be8ac2f3ccf3c4efac8c3e04045"
+    }
+  ]
+}

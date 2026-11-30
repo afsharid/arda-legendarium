@@ -26,6 +26,43 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="agent:protocol" content="webmcp, agent-skills, ard-catalog">
+    <meta name="agent:skills" content="https://arda.ozan.ing/.well-known/agent-skills/index.json">
+    <meta name="agent:catalog" content="https://arda.ozan.ing/.well-known/ai-catalog.json">
+    <meta name="agent:license" content="https://arda.ozan.ing/license.xml">
+    <link rel="api-catalog" type="application/linkset+json" href="https://arda.ozan.ing/.well-known/api-catalog">
+    <link rel="agent-skills" type="application/json" href="https://arda.ozan.ing/.well-known/agent-skills/index.json">
+    <link rel="ai-catalog" type="application/json" href="https://arda.ozan.ing/.well-known/ai-catalog.json">
+    <link rel="service-desc" type="application/json" href="https://arda.ozan.ing/openapi.json">
+    <link rel="alternate" type="text/plain" title="LLMs Summary" href="https://arda.ozan.ing/llms.txt">
+    <link rel="alternate" type="text/markdown" title="Markdown Version" href="https://arda.ozan.ing/index.md">
+    <link rel="license" type="application/rsl+xml" href="https://arda.ozan.ing/license.xml">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://arda.ozan.ing/#app",
+          "name": "Orta Dünya Legendarium — Middle-earth Legendarium",
+          "url": "https://arda.ozan.ing/",
+          "applicationCategory": "ReferenceApplication",
+          "operatingSystem": "Web",
+          "inLanguage": ["en", "tr", "zh", "es", "de", "fr"],
+          "description": "Interactive 6-language J.R.R. Tolkien Middle-earth & Arda Legendarium: 52-character genealogy tree, 60 historical milestones, 4 map styles, 149 depictions, and 32 orchestral OST themes.",
+          "license": "https://opensource.org/licenses/MIT",
+          "isPartOf": { "@type": "WebSite", "url": "https://ozan.ing/", "name": "ozan.ing" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://arda.ozan.ing/#website",
+          "url": "https://arda.ozan.ing/",
+          "name": "Middle-earth Legendarium — arda.ozan.ing",
+          "inLanguage": ["en", "tr", "zh", "es", "de", "fr"]
+        }
+      ]
+    }
+    </script>
     <style>
         html.theme-dark {
             --bg-page: #07090f; --bg-panel: #0e121b; --bg-elevated: #151b28;
@@ -5504,6 +5541,36 @@
         window.addEventListener('DOMContentLoaded', boot);
     } else {
         boot();
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+        [
+            {
+                name: 'get_legendarium_overview',
+                description: 'Read-only summary of Middle-earth Legendarium scope, counts, and map modes.',
+                inputSchema: { type: 'object', properties: {} },
+                annotations: { readOnlyHint: true },
+                execute: () => ({
+                    title: 'Middle-earth Legendarium',
+                    url: 'https://arda.ozan.ing/',
+                    characters: 52,
+                    historicalMilestones: 60,
+                    depictions: 149,
+                    orchestralThemes: 32,
+                    mapStyles: ['Book Ink & Parchment', 'Shaded Relief', 'Antique Print', 'Night Atlas'],
+                    activeLanguage: lang,
+                }),
+            },
+            {
+                name: 'list_supported_languages',
+                description: 'List supported languages and deep-link query URLs for arda.ozan.ing.',
+                inputSchema: { type: 'object', properties: {} },
+                annotations: { readOnlyHint: true },
+                execute: () => SUPPORTED_LANGS.map((code) => ({ code, url: `https://arda.ozan.ing/?lang=${code}` })),
+            },
+        ].forEach((tool) => {
+            try { navigator.modelContext.registerTool(tool); } catch (_) {}
+        });
     }
 })();
 </script>

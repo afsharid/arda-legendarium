@@ -1,0 +1,35 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://arda.ozan.ing",
+      "service-desc": [
+        {
+          "href": "https://arda.ozan.ing/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://arda.ozan.ing/llms.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://arda.ozan.ing/llms-full.txt",
+          "type": "text/plain"
+        }
+      ],
+      "agent-skills": [
+        {
+          "href": "https://arda.ozan.ing/.well-known/agent-skills/index.json",
+          "type": "application/json"
+        }
+      ],
+      "ai-catalog": [
+        {
+          "href": "https://arda.ozan.ing/.well-known/ai-catalog.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

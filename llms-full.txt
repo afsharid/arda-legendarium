@@ -1,0 +1,34 @@
+# Middle-earth Legendarium — Full Agent Context (`arda.ozan.ing`)
+
+Interactive single-page educational J.R.R. Tolkien Middle-earth & Arda Legendarium (`https://arda.ozan.ing/`), built with English as primary language (`?lang=en`), Turkish (`?lang=tr`), Chinese (`?lang=zh`), Spanish (`?lang=es`), German (`?lang=de`), and French (`?lang=fr`).
+
+## Major Modules
+
+1. **Genealogical & Cosmic Family Tree (`2360×1480` SVG)**:
+   - 52 characters spanning *Eru Ilúvatar*, the *Ainur*, Eldar houses (Vanyar, Noldor, Teleri), Edain (Houses of Bëor, Haleth, Hador), Peredhil (*Elrond*, *Elros*), Kings of Númenor, Gondor & Arnor, Durin's Folk, and Shire Hobbits.
+   - Center-preserving pan/zoom, lineage focus highlighting, and Ring-bearer indicators.
+2. **Historical Arda Atlas & 60-Milestone Time-Stream**:
+   - 60 canonical events from *Ainulindalë* and the *Years of the Trees* across First, Second, Third, and Fourth Ages (*Fourth Age 121*).
+   - Four cartographic presets: Book Ink & Parchment, Shaded Relief, Antique Print, and Night Atlas.
+   - Era-aware landmass transformations (Beleriand, rise and fall of Númenor, Straight Road, Greenwood/Mirkwood/Eryn Lasgalen).
+3. **Character Card, 149 Depictions & Rings Compendium**:
+   - Side-by-side comparison across literary watercolors, animated adaptations, and cinema/series portraits.
+   - Chronological One Ring bearer chain, Three Elven Rings, Seven Dwarf Rings, Nine Mortal Rings, and legendary relics.
+4. **Orchestral OST & Instant Search (`⌘K` / `/`)**:
+   - 32 Howard Shore & Bear McCreary soundtrack themes embedded via official YouTube IFrame Player API.
+
+## Architecture Note
+
+Hosted statically on GitHub Pages (`CNAME: arda.ozan.ing`). All machine-readable discovery endpoints use static HTTP `GET`; browser-native `navigator.modelContext` (WebMCP) tools are registered when supported by the client browser.
+
+## Static Discovery Urls
+
+- `https://arda.ozan.ing/index.md`
+- `https://arda.ozan.ing/llms.txt`
+- `https://arda.ozan.ing/llms-full.txt`
+- `https://arda.ozan.ing/.well-known/ai-catalog.json`
+- `https://arda.ozan.ing/.well-known/agent-skills/index.json`
+- `https://arda.ozan.ing/.well-known/api-catalog`
+- `https://arda.ozan.ing/openapi.json`
+- `https://arda.ozan.ing/license.xml`
+- `https://arda.ozan.ing/sitemap.xml`
