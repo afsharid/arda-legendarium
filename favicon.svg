@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="arGlow" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0c0b09" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGold" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff0b8"/>
+      <stop offset="45%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#9e7416"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0c0b09"/>
+  <rect width="64" height="64" rx="14" fill="url(#arGlow)"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" fill="none" stroke="#d4af37" stroke-opacity="0.28" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="url(#ringGold)" stroke-width="6.8"/>
+  <circle cx="32" cy="32" r="14.7" fill="none" stroke="#fff3c4" stroke-width="1.35" stroke-opacity="0.82"/>
+  <path d="M44.5 11.5 L46 17.5 L52 19 L46 20.5 L44.5 26.5 L43 20.5 L37 19 L43 17.5 Z" fill="#fff7d6"/>
+  <circle cx="44.5" cy="19" r="2.1" fill="#ffffff"/>
+</svg>
