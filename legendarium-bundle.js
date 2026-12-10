@@ -5227,7 +5227,7 @@
         try { localStorage.setItem('arda_lang', code); } catch (_) {}
         try {
             const u = new URL(window.location.href);
-            u.searchParams.set('lang', code);
+            if (code === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', code);
             window.history.replaceState(null, '', u.toString());
         } catch (_) {}
         const drop = document.getElementById('lang-menu-drop');
@@ -5290,7 +5290,7 @@
                 description: 'List supported languages and deep-link query URLs for arda.ozan.ing.',
                 inputSchema: { type: 'object', properties: {} },
                 annotations: { readOnlyHint: true },
-                execute: () => SUPPORTED_LANGS.map((code) => ({ code, url: `https://arda.ozan.ing/?lang=${code}` })),
+                execute: () => SUPPORTED_LANGS.map((code) => ({ code, url: code === 'en' ? 'https://arda.ozan.ing/' : `https://arda.ozan.ing/?lang=${code}` })),
             },
         ].forEach((tool) => {
             try { navigator.modelContext.registerTool(tool); } catch (_) {}

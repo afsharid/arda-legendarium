@@ -9,7 +9,7 @@
 
 ## Language Query Parameters
 
-- English (1st / Default): `https://arda.ozan.ing/?lang=en`
+- English (1st / Default): `https://arda.ozan.ing/`
 - Turkish (2nd): `https://arda.ozan.ing/?lang=tr`
 - Simplified Chinese: `https://arda.ozan.ing/?lang=zh`
 - Spanish: `https://arda.ozan.ing/?lang=es`

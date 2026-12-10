@@ -10,7 +10,7 @@ Use this skill when assisting users with `https://arda.ozan.ing/`, a static sing
 
 ## Deep Links & Languages
 
-- Default English: `https://arda.ozan.ing/?lang=en`
+- Default English: `https://arda.ozan.ing/`
 - Turkish: `https://arda.ozan.ing/?lang=tr`
 - Chinese: `https://arda.ozan.ing/?lang=zh`
 - Spanish: `https://arda.ozan.ing/?lang=es`

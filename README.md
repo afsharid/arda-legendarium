@@ -30,7 +30,7 @@ An open-source, book-faithful, interactive **J.R.R. Tolkien Middle-earth & Arda 
 
 ### 🌐 Direct Language Links
 
-- 🇬🇧 English (1st / Default): `https://arda.ozan.ing/?lang=en`
+- 🇬🇧 English (1st / Default): `https://arda.ozan.ing/`
 - 🇹🇷 Türkçe (2nd): `https://arda.ozan.ing/?lang=tr`
 - 🇨🇳 简体中文: `https://arda.ozan.ing/?lang=zh`
 - 🇪🇸 Español: `https://arda.ozan.ing/?lang=es`
