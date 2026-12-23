@@ -4130,7 +4130,7 @@
         resultsEl.innerHTML = cmdItemsCache.map((it, idx) => {
             const act = idx === cmdSelectedIdx;
             const iconHtml = it.img
-                ? `<img src="${it.img}" class="w-8 h-8 rounded-lg object-cover shrink-0" style="border: 1.5px solid ${it.color};">`
+                ? `<img src="${it.img}" alt="" class="w-8 h-8 rounded-lg object-cover shrink-0" style="border: 1.5px solid ${it.color};">`
                 : `<div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-sm" style="background: var(--accent-soft); color: var(--accent);">${it.kind === 'ost' ? '♫' : '⏳'}</div>`;
             return `
             <button type="button" data-cidx="${idx}" class="cmd-row-btn w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2.5 transition cursor-pointer"
@@ -4602,7 +4602,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                     ${ONE_RING_CHAIN.map(b => {
                         const ch = charById[b.charId];
-                        const pImg = ch?.portraitKey && ASSETS.portraits[ch.portraitKey] ? `<img src="${ASSETS.portraits[ch.portraitKey]}" class="w-10 h-10 rounded-full object-cover shrink-0 cursor-pointer ring-char-pick" data-pickchar="${b.charId}" style="border: 2px solid #f59e0b;">` : `<div class="w-10 h-10 rounded-full flex items-center justify-center font-cinzel font-bold text-xs shrink-0" style="border: 2px solid #f59e0b; color:#f59e0b;">${b.order}</div>`;
+                        const pImg = ch?.portraitKey && ASSETS.portraits[ch.portraitKey] ? `<img src="${ASSETS.portraits[ch.portraitKey]}" alt="${ch[lang].shortName}" class="w-10 h-10 rounded-full object-cover shrink-0 cursor-pointer ring-char-pick" data-pickchar="${b.charId}" style="border: 2px solid #f59e0b;">` : `<div class="w-10 h-10 rounded-full flex items-center justify-center font-cinzel font-bold text-xs shrink-0" style="border: 2px solid #f59e0b; color:#f59e0b;">${b.order}</div>`;
                         return `
                         <div class="modern-hover-card rounded-xl p-3 flex items-start gap-2.5" style="background: var(--bg-page); border: 1px solid var(--border-subtle);">
                             ${pImg}
@@ -5054,7 +5054,7 @@
                 drop.innerHTML = matches.map(c => `
                     <button data-sid="${c.id}" class="search-pick w-full text-left px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 hover:opacity-85" style="border-bottom: 1px solid var(--border-subtle);">
                         <div class="flex items-center gap-2 min-w-0">
-                            ${c.portraitKey && ASSETS.portraits[c.portraitKey] ? `<img src="${ASSETS.portraits[c.portraitKey]}" class="w-7 h-7 rounded-full object-cover shrink-0">` : `<span style="color:${c.color};">●</span>`}
+                            ${c.portraitKey && ASSETS.portraits[c.portraitKey] ? `<img src="${ASSETS.portraits[c.portraitKey]}" alt="" class="w-7 h-7 rounded-full object-cover shrink-0">` : `<span style="color:${c.color};">●</span>`}
                             <div class="truncate">
                                 <div class="font-cinzel font-bold text-xs truncate">${c[lang].name}</div>
                                 <div class="text-[10px] opacity-75 truncate">${c[lang].titles}</div>
