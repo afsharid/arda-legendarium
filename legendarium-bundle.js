@@ -4174,9 +4174,8 @@
         const header = document.getElementById('spot-drag-header');
         if (!overlay || !header) return;
 
-        // HTTP / HTTPS ortamında YouTube IFrame API'yi önceden hazırla (tıklamada anında orijinal ses başlasın!)
-        if (isHttpOrigin()) ensureYouTubeApiLoaded();
-        else { musicState.ytBlockedReason = 'file_protocol'; }
+        // YouTube'a yalnız ziyaretçi sesi açınca ya da bir parça seçince bağlanılır; açılışta hiçbir istek gitmez.
+        if (!isHttpOrigin()) musicState.ytBlockedReason = 'file_protocol';
 
         // Müzik Sesi Aç/Kapa & OST Listesi Popover bağlantıları
         const ostPopover = document.getElementById('ost-playlist-popover');

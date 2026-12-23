@@ -30,3 +30,7 @@ Thank you for helping expand and refine the Middle-earth Legendarium!
    '
    ```
 3. Check both **Dark** and **Parchment** themes and test switching across at least 2 languages.
+4. If you added a utility class to `index.html` or `legendarium-bundle.js`, rebuild the stylesheet:
+   ```bash
+   npx tailwindcss@3.4.17 -i tailwind.src.css -o tailwind.css --minify
+   ```
