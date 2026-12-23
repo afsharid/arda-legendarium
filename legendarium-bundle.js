@@ -1970,7 +1970,7 @@
     function buildShell() {
         const root = document.getElementById('app-root');
         root.innerHTML = `
-        <header class="sticky top-0 z-40 backdrop-blur-md border-b px-3 py-2.5 sm:px-5" style="background-color: color-mix(in srgb, var(--bg-panel) 93%, transparent); border-color: var(--border-subtle);">
+        <header class="relative sm:sticky top-0 z-40 backdrop-blur-md border-b px-3 py-2.5 sm:px-5" style="background-color: color-mix(in srgb, var(--bg-panel) 93%, transparent); border-color: var(--border-subtle);">
             <div class="max-w-[1920px] mx-auto flex flex-col xl:flex-row items-center justify-between gap-2.5">
                 <div class="flex items-center justify-between w-full xl:w-auto gap-3">
                     <div class="flex items-center gap-3">
@@ -1990,15 +1990,15 @@
                     </div>
                 </div>
 
-                <nav class="flex items-center p-1 rounded-xl chip-surface w-full xl:w-auto justify-center gap-1">
+                <nav class="grid grid-cols-2 sm:flex items-center p-1 rounded-xl chip-surface w-full xl:w-auto justify-center gap-1">
                     <button id="tab-tree" class="tab-btn flex-1 xl:flex-initial px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold transition-all"></button>
                     <button id="tab-map" class="tab-btn flex-1 xl:flex-initial px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold transition-all"></button>
                     <button id="tab-relics" class="tab-btn flex-1 xl:flex-initial px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold transition-all"></button>
                     <button id="tab-lore" class="tab-btn flex-1 xl:flex-initial px-3 py-1.5 rounded-lg text-xs font-cinzel font-bold transition-all"></button>
                 </nav>
 
-                <div class="flex items-center gap-2 w-full xl:w-auto justify-end">
-                    <div class="relative flex-1 xl:w-56">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full xl:w-auto justify-between sm:justify-end">
+                    <div class="relative w-full sm:w-auto sm:flex-1 xl:w-56">
                         <input id="search-input" type="text" class="w-full pl-8 pr-14 py-1.5 rounded-xl text-xs outline-none transition focus:ring-1" style="background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-subtle);">
                         <svg class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 opacity-65" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                         <button id="open-cmd-btn" type="button" class="absolute right-1.5 top-1/2 -translate-y-1/2 min-h-[24px] min-w-[24px] px-1.5 inline-flex items-center justify-center rounded text-[10px] font-mono opacity-75 hover:opacity-100 chip-surface" title="Hızlı Komut & Arama Paleti (⌘K veya /)">⌘K</button>
@@ -3051,7 +3051,8 @@
 
         // 2) Bölge Etiketleri
         const showLabels = document.getElementById('toggle-labels').checked;
-        const dynLabels = showLabels ? getDynamicMapLabels(timelineCursor) : [];
+        // Harita adları yalnız EN ve TR'de var; öteki diller İngilizcesini gösterir.
+        const dynLabels = (showLabels ? getDynamicMapLabels(timelineCursor) : []).map(l => ({ ...l, [lang]: l[lang] ?? l.en }));
         const labelsLayer = document.getElementById('map-era-labels');
         const isLightMap = (currentMapStyle === 'book' || currentMapStyle === 'antique');
         labelsLayer.innerHTML = dynLabels.map(l => {
